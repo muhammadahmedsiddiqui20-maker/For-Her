@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Months with My Jan e Man</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #d63384;
+            --dark-pink: #b02a6b;
+            --glass: rgba(255, 255, 255, 0.25);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fecfef, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            width: 85%;
+            max-width: 450px;
+            z-index: 10;
+            animation: containerAppear 1s ease-out;
+        }
+
+        @keyframes containerAppear {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-pink); 
+            font-size: 2.2rem; 
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        p { color: #444; line-height: 1.6; font-size: 1rem; margin-bottom: 15px; }
+        
+        .quote {
+            font-style: italic;
+            color: #d63384;
+            font-weight: 500;
+            background: rgba(255,255,255,0.3);
+            padding: 10px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .btn-group { display: flex; flex-direction: column; gap: 15px; }
+
+        button {
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary-pink);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 15px rgba(214, 51, 132, 0.2);
+        }
+
+        button:hover {
+            background: var(--dark-pink);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(214, 51, 132, 0.4);
+        }
+
+        button:active { transform: scale(0.95); }
+
+        /* Modern Modal */
+        #messageModal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(214, 51, 132, 0.2);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            width: 80%;
+            max-width: 380px;
+            text-align: center;
+            transform: scale(0.7);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .modal-content.show { transform: scale(1); opacity: 1; }
+
+        .close-btn { background: #f8f9fa; color: #d63384; border: 1px solid #eee; margin-top: 20px; }
+
+        /* Animated Hearts */
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="mainTitle">Happy 6th Month Anniversary 💍💋❤️</h1>
+        
+        <p>6 maheny pehly us raat mne jo aap sy apni feelings express kri thin us ka main aaj tk shukr ada krta hun k mene us raat sahi faisla kiya tha 🌙✨💖.</p>
+        
+        <p>Thank you for every smile, every late-night chat, and every memory we've built together. I always see you as my wife 💍❤️.</p>
+        
+        <p class="quote">"Aap meri zindagi ka wo hissa hain jin ko main kabhi khud sy juda nhi hony dunga aap hi mere dil ki pehli, sachi aur aakhri muhabbat hain ✨🦢✨."</p>
+        
+        <div class="btn-group">
+            <button onclick="reveal('My Promise 💍', 'Main aap sy wada krta hun k main apni poori zindagi main aapky saath loyal rahunga aur kabhi bhi aapki kahi hui baat ko mna nhi krunga aapky har faisly main saath dunga. ❤️')">My Promise to You</button>
+            <button onclick="reveal('A Special Memory 🌌', 'Aapko yaad hy wo raat jb hum mily thy aapky ghar? wohi meri zindagi ki sb sy haseen raat thi... jb hum ek doosry sy bohot qareeb thy 🥹✨')">A Special Memory</button>
+            <button onclick="finalSurprise()">Click for a Surprise 🎁</button>
+        </div>
+    </div>
+
+    <div id="messageModal">
+        <div class="modal-content" id="modalBox">
+            <h2 id="modalTitle" style="color:#d63384; font-family: 'Dancing Script'; font-size: 2rem;"></h2>
+            <p id="modalText" style="font-size: 1.1rem; color: #555;"></p>
+            <button class="close-btn" onclick="hide()">Close ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function spawnHeart(emoji = '❤️') {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = emoji;
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        setInterval(() => spawnHeart('❤️'), 500);
+
+        function reveal(title, text) {
+            const modal = document.getElementById('messageModal');
+            const box = document.getElementById('modalBox');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalText').innerText = text;
+            
+            modal.style.display = 'flex';
+            setTimeout(() => box.classList.add('show'), 10);
+            
+            // Burst of hearts on click
+            for(let i=0; i<10; i++) setTimeout(() => spawnHeart('💖'), i * 100);
+        }
+
+        function hide() {
+            const box = document.getElementById('modalBox');
+            box.classList.remove('show');
+            setTimeout(() => {
+                document.getElementById('messageModal').style.display = 'none';
+            }, 400);
+        }
+
+        function finalSurprise() {
+            const title = document.getElementById('mainTitle');
+            title.style.transition = "all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+            title.style.transform = "scale(1.3) rotate(-5deg)";
+            title.innerHTML = "I LOVE YOU FOREVER<br>MERI JAN E MAN! 💍💖👑";
+            title.style.color = "#ff0077";
+
+            // Mega burst of various emojis
+            const icons = ['❤️', '💖', '💍', '👑', '✨', '🥰', '🥹'];
+            for(let i=0; i<40; i++) {
+                setTimeout(() => {
+                    spawnHeart(icons[Math.floor(Math.random() * icons.length)]);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
